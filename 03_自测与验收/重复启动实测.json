@@ -1,0 +1,78 @@
+{
+  "startedWith": "Windows 一键启动.cmd",
+  "browserPopups": "TUNTUN_NO_OPEN=1",
+  "proxyOrRedirectHits": 0,
+  "cases": [
+    {
+      "name": "已配置",
+      "exit": 0,
+      "elapsedMs": 227,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "无适配器",
+      "exit": 0,
+      "elapsedMs": 185,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "其他应用",
+      "exit": 1,
+      "elapsedMs": 232,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "缺少布尔值",
+      "exit": 1,
+      "elapsedMs": 223,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "字符串不能冒充布尔值",
+      "exit": 1,
+      "elapsedMs": 226,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "非 JSON",
+      "exit": 1,
+      "elapsedMs": 224,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "异常状态码",
+      "exit": 1,
+      "elapsedMs": 213,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "重定向",
+      "exit": 1,
+      "elapsedMs": 224,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "内容过大",
+      "exit": 1,
+      "elapsedMs": 182,
+      "requests": 1,
+      "originalStillListening": true
+    },
+    {
+      "name": "不响应",
+      "exit": 1,
+      "elapsedMs": 1394,
+      "requests": 1,
+      "originalStillListening": true
+    }
+  ],
+  "finished": "2026-12-18T04:08:21.677Z"
+}
