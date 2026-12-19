@@ -1,9 +1,9 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where node >nul 2>nul
+node -e "require('node:sqlite')" >nul 2>nul
 if errorlevel 1 (
-  echo Node.js 18+ is required. Please install Node.js and try again.
+  echo Node.js 24 with SQLite is required.
   pause
   exit /b 1
 )

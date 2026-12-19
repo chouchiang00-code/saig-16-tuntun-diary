@@ -4,7 +4,7 @@
 
 ## 启动
 
-完整解压，在 Windows 上双击本目录的 **一键启动.cmd**。已有 Node.js 18 或更新版即可运行，不用安装 npm 包。浏览器首选近期 Chrome、Edge。在此文件所在目录也可以运行以下命令。
+完整解压，在 Windows 上双击本目录的 **一键启动.cmd**。使用 Node.js 24 和内置 SQLite，不用安装 npm 包。浏览器首选近期 Chrome、Edge。在此文件所在目录也可以运行以下命令。
 
 ```powershell
 node .\server.cjs
@@ -16,7 +16,7 @@ node .\server.cjs
 
 ### 已经打开过，能否再双击？
 
-可以。第二次双击会核对当前端口的应用标识，识别为本题后打开原工作台并正常退出。原进程、日记数据与赛时结束时间不变。若占用者是其他应用或没有按时提供有效标识，启动器会提示改用空闲端口，不会打开或结束未知服务。可设置 `TUNTUN_NO_OPEN=1` 关闭自动弹窗，便于命令行复验。
+可以。第二次双击会核对当前端口的应用标识，识别为本题后打开原工作台并正常退出。其他应用占用默认端口时，按 100 递增自动尝试备用端口。手动指定的端口若冲突则显示提示。可设置 `TUNTUN_NO_OPEN=1` 关闭自动弹窗，便于命令行复验。
 
 ## 试一次真实改约
 
@@ -28,12 +28,13 @@ node .\server.cjs
 
 ## 数据与部署边界
 
-- 虚构记录由当前浏览器 localStorage 保管，键名前缀为 `tuntun16:v1:`。无云同步、后台数据库、支付或消息发送。无痕窗口关闭后记录可能丢失。恢复样例只重建内置的三篇，不清空个人记录。
+- 本机 SQLite 文件 `.local/diary16.sqlite` 保存三篇演示样例和本机默认性格。选择性格后点「设为本机默认」，刷新页面即可复验。可用 `TUNTUN_DATA_DIR` 指定其他本机目录。
+- 个人记录由当前浏览器 localStorage 保管，键名前缀为 `tuntun16:v1:`。无云同步、支付或消息发送。无痕窗口关闭后记录可能丢失。恢复样例只重建内置的三篇，不清空个人记录。
 - [归还图书](http://127.0.0.1:8016/#view/demo-book)、[帮忙带午饭](http://127.0.0.1:8016/#view/demo-lunch)、[送一把雨伞](http://127.0.0.1:8016/#view/demo-rain) 均可重看、复盘、下载。早期日期是虚构情节，并非开发时间。
 - `web/engine.mjs` 保存原提议、逐轮改约、回复、主人决定和送达确认。`replay` 拒绝越序和非法条件，`speech`、`diary`、`web/poster.mjs` 共用事实。`web/art.mjs` 与 `web/icon.svg` 是本题的原创江豚、江桥与界面图形，仅限本题使用。
 - 核心展示完全本地。若已有获准的比赛适配器，可按 `配置示例.md` 连接。没有适配器、额度或网络也能完成所有验收流程。模型只用于可选的一句寄语，不能改约、决定结果或写入分享图。
 
 ## 复验命令
 
-在本目录运行 `node --test tests/engine.test.mjs`，不需要浏览器或网络。另运行 `node tests/relaunch.cjs` 核对重复启动与端口冲突的 10 组临时场景。启动服务后，可在具有 Playwright 和 Chrome 的独立测试环境运行 `node tests/browser.cjs`。本机实测 Playwright 1.62.1。可选安装命令 `npm install --no-save --no-package-lock playwright@1.62.1`，仅测试需要该依赖。测试使用独立浏览器上下文，从不连接比赛模型。其他测试选项见配置示例。运行结果与页面验收记录见上级目录的 `03_自测与验收`。
+在本目录运行 `node --test tests/engine.test.mjs`，不需要浏览器或网络。另运行 `node tests/relaunch.cjs` 核对重复启动与端口冲突的 10 组临时场景。启动服务后，可在具有 Playwright 和 Chrome 的独立测试环境运行 `node tests/browser.cjs`。本机实测 Playwright 1.62.1。可选安装命令 `npm install --no-save --no-package-lock playwright@1.62.1`，仅测试需要该依赖。测试使用独立浏览器上下文，从不连接比赛模型。其他测试选项见配置示例。
 

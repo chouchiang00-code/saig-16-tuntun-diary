@@ -7,10 +7,18 @@ const day=x=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-
 const fullDate=x=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric'}).format(new Date(x));
 const stamp=x=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(x));
 const now=()=>new Date().toISOString();
-const demo=examples();
+let demo=examples(),settingsReady=false;
 const key='tuntun16:v1:';
 let memory=new Map(),sessions=[],route='new',current,voice='soft',viewVoice='soft',mobileTab='chat',toastTimer;
 let localOK=true,available=false,photo,photoGeneration=0,tagline=null;
+// 仅读取公共演示模板和性格枚举，私人日记始终保留在浏览器。
+try{
+  const settings=await (await fetch('/api/settings',{signal:AbortSignal.timeout(2000)})).json();
+  if(keys.includes(settings.voice)&&settings.samples.length===demo.length&&
+    settings.samples.every((entry,i)=>entry.id===demo[i].id&&replay(entry))){
+    demo=settings.samples;voice=settings.voice;settingsReady=true;
+  }
+}catch{}
 const preferences=()=>({task:true,place:true,time:true,points:true});
 let privacy=preferences();
 const app=$('#app'),modal=$('#modal');
@@ -85,7 +93,8 @@ function home(){
     </section>
     <div class="compose">
       <section class="panel select-voice">
-        <h2><span class="step">01</span>选我的性格</h2>
+        <div class="row"><h2><span class="step">01</span>选我的性格</h2>
+          ${settingsReady?'<button class="link" data-do="defaultVoice">设为本机默认</button>':''}</div>
         <div id="personalities" aria-label="三种性格"></div>
         <div id="voice-preview"></div>
       </section>
@@ -301,6 +310,17 @@ document.addEventListener('click',async ev=>{
   const a=node.dataset.do,v=node.dataset.val;
   try {
     if(a==='voice'){voice=v;chooseVoice();$('#personalities [aria-pressed=true]').focus({preventScroll:true})}
+    if(a==='defaultVoice'){
+      const choice=voice;
+      node.disabled=true;
+      try{
+        const r=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({voice:choice}),signal:AbortSignal.timeout(5000)});
+        if(!r.ok)throw Error();
+        toast('本机默认性格已设为'+voices[choice].name);
+      }catch{toast('未能保存默认性格，请检查本机服务后重试。')}
+      finally{node.disabled=false}
+    }
     if(a==='blank'){
       const form=$('#create');const clear=node.textContent==='清空重填';
       for(const k of Object.keys(taskPreset)) form.elements[k].value=clear?'':taskPreset[k];

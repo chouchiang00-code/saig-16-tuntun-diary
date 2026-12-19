@@ -1,0 +1,25 @@
+
+
+# SQLite state, private inputs and local configuration
+*.sqlite*
+*.db
+*.db-*
+*.db3
+*.wal
+*.journal
+*.log
+*.jsonl
+*.pem
+*.key
+*.pfx
+*.p12
+*.dpapi
+.env
+.env.*
+!.env.example
+.local/
+.runtime/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
